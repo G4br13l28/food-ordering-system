@@ -1,0 +1,92 @@
+### 🔹 **Semana 1 – Diseño y Preparación**
+
+1. **Definir alcance mínimo (MVP):**
+    - Catálogo → CRUD de platos.
+    - Pedidos → crear y consultar pedidos.
+    - Pagos → simular pago (aprobado/rechazado).
+    - Notificaciones → envío de actualizaciones al cliente.
+2. **Diseñar los contratos `.proto`:**
+    - `catalog.proto`
+    - `order.proto`
+    - `payment.proto`
+    - `notification.proto`
+    
+    Incluye mensajes y servicios con los distintos **tipos de RPC** (Unary, Server Streaming, Bidirectional).
+    
+3. **Configurar solución en .NET 8:**
+    - Crea una **solución principal** con proyectos separados:
+        
+        ```
+        FoodOrderingSystem.sln
+        ├── CatalogService
+        ├── OrderService
+        ├── PaymentService
+        ├── NotificationService
+        ├── Shared (contratos .proto y librerías comunes)
+        └── ClientApp (consola para pruebas)
+        
+        ```
+        
+    - Instala los paquetes básicos:
+        
+        ```bash
+        dotnet add package Grpc.AspNetCore
+        dotnet add package Google.Protobuf
+        dotnet add package Grpc.Tools
+        
+        ```
+        
+
+---
+
+### 🔹 **Semana 2 – Primeros Microservicios**
+
+1. **CatalogService:**
+    - Implementa gRPC Unary RPC para **listar productos** y **obtener detalles por ID**.
+    - Persistencia inicial con **SQLite o PostgreSQL**.
+2. **OrderService:**
+    - Permite **crear un pedido** enviando productos seleccionados.
+    - Conecta a `CatalogService` vía gRPC para validar disponibilidad.
+3. **ClientApp:**
+    - Una app de consola que consuma `CatalogService` y `OrderService` para probar.
+
+---
+
+### 🔹 **Semana 3 – Pagos y Notificaciones**
+
+1. **PaymentService:**
+    - Unary RPC para procesar un pago (`ProcessPayment`).
+    - Simula éxito/fallo aleatorio con respuesta detallada.
+2. **NotificationService:**
+    - Implementa **Server Streaming** para enviar notificaciones en tiempo real sobre un pedido.
+    - Bonus: prueba **Bidirectional Streaming** para simular un canal de chat entre cliente y repartidor.
+3. **Integración:**
+    - `OrderService` invoca `PaymentService` al confirmar pedido.
+    - Una vez validado el pago, `OrderService` llama a `NotificationService`.
+
+---
+
+### 🔹 **Semana 4 – Cross-cutting Concerns**
+
+1. **Interceptors en gRPC:**
+    - Logging centralizado de requests/responses.
+    - Validación básica de **JWT o API Key** para seguridad.
+2. **Shared Library:**
+    - Mueve los contratos `.proto` a un proyecto compartido.
+    - Configura todos los servicios para usar esa librería.
+3. **Pruebas y Documentación:**
+    - Escribe **pruebas unitarias** para cada servicio.
+    - Documenta contratos y flujos principales.
+
+---
+
+### 🔹 **Semana 5 – Extensiones y Deploy**
+
+1. **Mejoras opcionales:**
+    - Manejo de colas con RabbitMQ para notificaciones (opcional si quieres más realismo).
+    - Docker Compose para orquestar todos los servicios.
+2. **Deploy local:**
+    - Conteneriza con **Docker** cada servicio.
+    - Configura un `docker-compose.yml` con red compartida.
+3. **Deploy en la nube (extra):**
+    - Opcional: subir a **Render.com**, **Azure Container Apps** o **Kubernetes**.
