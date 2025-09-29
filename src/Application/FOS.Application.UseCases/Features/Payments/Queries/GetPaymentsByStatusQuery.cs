@@ -1,0 +1,11 @@
+using MediatR;
+using FOS.Domain.PaymentAggregate;
+using FOS.Domain.PaymentAggregate.Enums;
+
+namespace FOS.Application.UseCases.Features.Payments.Queries;
+
+public record GetPaymentsByStatusQuery(
+    PaymentStatus Status,
+    int PageNumber = 1,
+    int PageSize = 10
+) : IRequest<IEnumerable<Payment>>;
