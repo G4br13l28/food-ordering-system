@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Orders.Commands;
 using FOS.Application.UseCases.Features.Payments.Handlers.Commands;
+using FOS.Application.UseCases.Commons.Exceptions;
 
 namespace FOS.Application.UseCases.Features.Orders.Handlers.Commands;
 

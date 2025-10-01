@@ -1,4 +1,5 @@
 ﻿using FOS.Application.Interface.Persistence;
+using FOS.Application.UseCases.Commons.Exceptions;
 using FOS.Application.UseCases.Features.Payments.Commands;
 using MediatR;
 
