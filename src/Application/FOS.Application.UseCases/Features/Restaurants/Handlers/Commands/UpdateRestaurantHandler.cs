@@ -1,13 +1,12 @@
+using FOS.Application.Interface.Persistence;
+using FOS.Application.UseCases.Commons.Exceptions;
+using FOS.Application.UseCases.Features.Restaurants.Commands;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using FOS.Domain.RestaurantAggregate;
-using FOS.Domain.RestaurantAggregate.ValueObjects;
-using FOS.Application.Interface.Persistence;
-using FOS.Application.UseCases.Features.Restaurants.Commands;
 
 namespace FOS.Application.UseCases.Features.Restaurants.Handlers.Commands;
 
-public class UpdateRestaurantHandler : IRequestHandler<UpdateRestaurantCommand, RestaurantId>
+public class UpdateRestaurantHandler : IRequestHandler<UpdateRestaurantCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -16,7 +15,7 @@ public class UpdateRestaurantHandler : IRequestHandler<UpdateRestaurantCommand, 
         _context = context;
     }
 
-    public async Task<RestaurantId> Handle(UpdateRestaurantCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(UpdateRestaurantCommand request, CancellationToken cancellationToken)
     {
         var restaurant = await _context.Restaurants
             .FirstOrDefaultAsync(r => r.Id == request.RestaurantId, cancellationToken);
@@ -43,13 +42,6 @@ public class UpdateRestaurantHandler : IRequestHandler<UpdateRestaurantCommand, 
                 request.Address.Country);
         }
 
-        await _context.SaveChangesAsync(cancellationToken);
-
-        return restaurant.Id;
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
-}
-
-public class NotFoundException : Exception
-{
-    public NotFoundException(string message) : base(message) { }
 }

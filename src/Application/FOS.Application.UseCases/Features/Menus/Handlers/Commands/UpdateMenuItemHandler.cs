@@ -1,13 +1,12 @@
+using FOS.Application.Interface.Persistence;
+using FOS.Application.UseCases.Commons.Exceptions;
+using FOS.Application.UseCases.Features.Menus.Commands;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using FOS.Domain.MenuAggregate;
-using FOS.Domain.MenuAggregate.ValueObjects;
-using FOS.Application.Interface.Persistence;
-using FOS.Application.UseCases.Features.Menus.Commands;
 
 namespace FOS.Application.UseCases.Features.Menus.Handlers.Commands;
 
-public class UpdateMenuItemHandler : IRequestHandler<UpdateMenuItemCommand, MenuItemId>
+public class UpdateMenuItemHandler : IRequestHandler<UpdateMenuItemCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -16,7 +15,7 @@ public class UpdateMenuItemHandler : IRequestHandler<UpdateMenuItemCommand, Menu
         _context = context;
     }
 
-    public async Task<MenuItemId> Handle(UpdateMenuItemCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(UpdateMenuItemCommand request, CancellationToken cancellationToken)
     {
         var menu = await _context.Menus
             .Include(m => m.MenuItems)
@@ -35,8 +34,6 @@ public class UpdateMenuItemHandler : IRequestHandler<UpdateMenuItemCommand, Menu
             request.IsAvailable,
             request.ImageUrl);
 
-        await _context.SaveChangesAsync(cancellationToken);
-
-        return menuItem.Id;
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

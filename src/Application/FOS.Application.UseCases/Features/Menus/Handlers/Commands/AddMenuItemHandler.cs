@@ -1,11 +1,11 @@
-using MediatR;
 using AutoMapper;
-using Microsoft.EntityFrameworkCore;
-using FOS.Domain.MenuAggregate;
+using FOS.Application.Interface.Persistence;
+using FOS.Application.UseCases.Commons.Exceptions;
+using FOS.Application.UseCases.Features.Menus.Commands;
 using FOS.Domain.MenuAggregate.Entities;
 using FOS.Domain.MenuAggregate.ValueObjects;
-using FOS.Application.Interface.Persistence;
-using FOS.Application.UseCases.Features.Menus.Commands;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace FOS.Application.UseCases.Features.Menus.Handlers.Commands;
 

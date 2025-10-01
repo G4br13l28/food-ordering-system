@@ -40,4 +40,27 @@ public class DeliveryDriver : BaseAuditableEntity
             Status = DriverStatus.Available
         };
     }
+
+    public void UpdateBasicInfo(
+        string firstName,
+        string lastName,
+        string email,
+        string phoneNumber,
+        string licenseNumber,
+        string vehicleType,
+        string vehiclePlate)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+        PhoneNumber = phoneNumber;
+        LicenseNumber = licenseNumber;
+        VehicleType = vehicleType;
+        VehiclePlate = vehiclePlate;
+    }
+
+    public void UpdateStatus(DriverStatus status)
+    {
+        Status = status;
+    }
 }

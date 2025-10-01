@@ -2,10 +2,11 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Orders.Commands;
+using FOS.Application.UseCases.Commons.Exceptions;
 
 namespace FOS.Application.UseCases.Features.Orders.Handlers.Commands;
 
-public class AssignDeliveryDriverHandler : IRequestHandler<AssignDeliveryDriverCommand>
+public class AssignDeliveryDriverHandler : IRequestHandler<AssignDeliveryDriverCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -14,7 +15,7 @@ public class AssignDeliveryDriverHandler : IRequestHandler<AssignDeliveryDriverC
         _context = context;
     }
 
-    public async Task Handle(AssignDeliveryDriverCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(AssignDeliveryDriverCommand request, CancellationToken cancellationToken)
     {
         var order = await _context.Orders
             .FirstOrDefaultAsync(o => o.Id == request.OrderId, cancellationToken);
@@ -30,6 +31,6 @@ public class AssignDeliveryDriverHandler : IRequestHandler<AssignDeliveryDriverC
 
         order.AssignDeliveryDriver(request.DeliveryDriverId);
 
-        await _context.SaveChangesAsync(cancellationToken);
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

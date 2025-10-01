@@ -6,7 +6,7 @@ using FOS.Application.UseCases.Features.Menus.Queries;
 
 namespace FOS.Application.UseCases.Features.Menus.Handlers.Queries;
 
-public class GetMenusByRestaurantHandler : IRequestHandler<GetMenusByRestaurantQuery, List<Menu>>
+public class GetMenusByRestaurantHandler : IRequestHandler<GetMenusByRestaurantQuery, IEnumerable<Menu>>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -15,7 +15,7 @@ public class GetMenusByRestaurantHandler : IRequestHandler<GetMenusByRestaurantQ
         _context = context;
     }
 
-    public async Task<List<Menu>> Handle(GetMenusByRestaurantQuery request, CancellationToken cancellationToken)
+    public async Task<IEnumerable<Menu>> Handle(GetMenusByRestaurantQuery request, CancellationToken cancellationToken)
     {
         return await _context.Menus
             .Include(m => m.MenuItems)

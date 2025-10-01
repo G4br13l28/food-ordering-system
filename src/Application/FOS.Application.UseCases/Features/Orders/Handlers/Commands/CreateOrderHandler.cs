@@ -6,6 +6,7 @@ using FOS.Domain.OrderAggregate.ValueObjects;
 using FOS.Domain.OrderAggregate.Entities;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Orders.Commands;
+using FOS.Application.UseCases.Commons.Exceptions;
 
 namespace FOS.Application.UseCases.Features.Orders.Handlers.Commands;
 
@@ -45,7 +46,7 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, OrderId>
             request.RestaurantId);
 
         // Add order items
-        foreach (var itemRequest in request.OrderItems)
+        foreach (var itemRequest in request.Items)
         {
             // Get menu item details
             var menuItem = await _context.Menus
@@ -62,7 +63,7 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, OrderId>
                 itemRequest.Quantity,
                 itemRequest.SpecialInstructions);
 
-            order.AddOrderItem(orderItem);
+            order.AddOrderItem(orderItem.MenuItemId, orderItem.ItemName, orderItem.UnitPrice, orderItem.Quantity, orderItem.SpecialInstructions);
         }
 
         // Set delivery address
@@ -73,9 +74,4 @@ public class CreateOrderHandler : IRequestHandler<CreateOrderCommand, OrderId>
 
         return order.Id;
     }
-}
-
-public class NotFoundException : Exception
-{
-    public NotFoundException(string message) : base(message) { }
 }

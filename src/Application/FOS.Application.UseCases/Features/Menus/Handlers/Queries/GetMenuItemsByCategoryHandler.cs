@@ -6,7 +6,7 @@ using FOS.Application.UseCases.Features.Menus.Queries;
 
 namespace FOS.Application.UseCases.Features.Menus.Handlers.Queries;
 
-public class GetMenuItemsByCategoryHandler : IRequestHandler<GetMenuItemsByCategoryQuery, List<MenuItem>>
+public class GetMenuItemsByCategoryHandler : IRequestHandler<GetMenuItemsByCategoryQuery, IEnumerable<MenuItem>>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -15,7 +15,7 @@ public class GetMenuItemsByCategoryHandler : IRequestHandler<GetMenuItemsByCateg
         _context = context;
     }
 
-    public async Task<List<MenuItem>> Handle(GetMenuItemsByCategoryQuery request, CancellationToken cancellationToken)
+    public async Task<IEnumerable<MenuItem>> Handle(GetMenuItemsByCategoryQuery request, CancellationToken cancellationToken)
     {
         return await _context.Menus
             .AsNoTracking()

@@ -43,4 +43,30 @@ public class Customer : BaseAuditableEntity
             Country = country
         };
     }
+
+    public void UpdateBasicInfo(
+        string firstName,
+        string lastName,
+        string email,
+        string phoneNumber)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+        PhoneNumber = phoneNumber;
+    }
+
+    public void UpdateAddress(
+        string street,
+        string city,
+        string state,
+        string zipCode,
+        string country)
+    {
+        Street = street;
+        City = city;
+        State = state;
+        ZipCode = zipCode;
+        Country = country;
+    }
 }

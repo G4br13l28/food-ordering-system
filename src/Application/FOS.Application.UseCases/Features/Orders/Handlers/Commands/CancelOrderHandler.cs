@@ -2,10 +2,11 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Orders.Commands;
+using FOS.Application.UseCases.Features.Payments.Handlers.Commands;
 
 namespace FOS.Application.UseCases.Features.Orders.Handlers.Commands;
 
-public class CancelOrderHandler : IRequestHandler<CancelOrderCommand>
+public class CancelOrderHandler : IRequestHandler<CancelOrderCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -14,7 +15,7 @@ public class CancelOrderHandler : IRequestHandler<CancelOrderCommand>
         _context = context;
     }
 
-    public async Task Handle(CancelOrderCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(CancelOrderCommand request, CancellationToken cancellationToken)
     {
         var order = await _context.Orders
             .FirstOrDefaultAsync(o => o.Id == request.OrderId, cancellationToken);
@@ -22,8 +23,8 @@ public class CancelOrderHandler : IRequestHandler<CancelOrderCommand>
         if (order == null)
             throw new NotFoundException($"Order with ID {request.OrderId.Value} not found");
 
-        order.Cancel(request.CancellationReason);
+        order.Cancel(request.Reason);
 
-        await _context.SaveChangesAsync(cancellationToken);
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

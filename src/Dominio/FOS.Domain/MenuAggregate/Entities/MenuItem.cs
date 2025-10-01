@@ -34,4 +34,20 @@ public class MenuItem : BaseEntity
             ImageUrl = imageUrl
         };
     }
+
+    public void UpdateDetails(
+        string name,
+        string description,
+        decimal? price,
+        string category,
+        bool? isAvailable,
+        string? imageUrl)
+    {
+        Name = name;
+        Description = description;
+        Price = price ?? 0m;
+        Category = category;
+        IsAvailable = isAvailable ?? false;
+        ImageUrl = imageUrl;
+    }
 }

@@ -2,10 +2,11 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Restaurants.Commands;
+using FOS.Application.UseCases.Commons.Exceptions;
 
 namespace FOS.Application.UseCases.Features.Restaurants.Handlers.Commands;
 
-public class UpdateRestaurantStatusHandler : IRequestHandler<UpdateRestaurantStatusCommand>
+public class UpdateRestaurantStatusHandler : IRequestHandler<UpdateRestaurantStatusCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -14,7 +15,7 @@ public class UpdateRestaurantStatusHandler : IRequestHandler<UpdateRestaurantSta
         _context = context;
     }
 
-    public async Task Handle(UpdateRestaurantStatusCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(UpdateRestaurantStatusCommand request, CancellationToken cancellationToken)
     {
         var restaurant = await _context.Restaurants
             .FirstOrDefaultAsync(r => r.Id == request.RestaurantId, cancellationToken);
@@ -22,8 +23,8 @@ public class UpdateRestaurantStatusHandler : IRequestHandler<UpdateRestaurantSta
         if (restaurant == null)
             throw new NotFoundException($"Restaurant with ID {request.RestaurantId.Value} not found");
 
-        restaurant.UpdateStatus(request.Status);
+        restaurant.ChangeStatus(request.Status);
 
-        await _context.SaveChangesAsync(cancellationToken);
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

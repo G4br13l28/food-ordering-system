@@ -88,6 +88,13 @@ public class Order : BaseAuditableEntity
         Status = OrderStatus.OutForDelivery;
     }
 
+    public void SetDeliveryAddress(string address)
+    {
+        if (OrderType != OrderType.Delivery)
+            throw new InvalidOperationException("Cannot set delivery address for non-delivery orders");
+        DeliveryAddress = address;
+    }
+
     public void SetDeliveryDetails(string address, DateTime estimatedDeliveryTime)
     {
         DeliveryAddress = address;

@@ -6,7 +6,7 @@ using FOS.Application.UseCases.Features.Orders.Queries;
 
 namespace FOS.Application.UseCases.Features.Orders.Handlers.Queries;
 
-public class GetOrdersByCustomerHandler : IRequestHandler<GetOrdersByCustomerQuery, List<Order>>
+public class GetOrdersByCustomerHandler : IRequestHandler<GetOrdersByCustomerQuery, IEnumerable<Order>>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -15,7 +15,7 @@ public class GetOrdersByCustomerHandler : IRequestHandler<GetOrdersByCustomerQue
         _context = context;
     }
 
-    public async Task<List<Order>> Handle(GetOrdersByCustomerQuery request, CancellationToken cancellationToken)
+    public async Task<IEnumerable<Order>> Handle(GetOrdersByCustomerQuery request, CancellationToken cancellationToken)
     {
         return await _context.Orders
             .Include(o => o.OrderItems)

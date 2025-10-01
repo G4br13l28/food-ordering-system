@@ -6,7 +6,7 @@ using FOS.Application.UseCases.Features.Restaurants.Queries;
 
 namespace FOS.Application.UseCases.Features.Restaurants.Handlers.Queries;
 
-public class GetRestaurantsByCuisineHandler : IRequestHandler<GetRestaurantsByCuisineQuery, List<Restaurant>>
+public class GetRestaurantsByCuisineHandler : IRequestHandler<GetRestaurantsByCuisineQuery, IEnumerable<Restaurant>>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -15,7 +15,7 @@ public class GetRestaurantsByCuisineHandler : IRequestHandler<GetRestaurantsByCu
         _context = context;
     }
 
-    public async Task<List<Restaurant>> Handle(GetRestaurantsByCuisineQuery request, CancellationToken cancellationToken)
+    public async Task<IEnumerable<Restaurant>> Handle(GetRestaurantsByCuisineQuery request, CancellationToken cancellationToken)
     {
         return await _context.Restaurants
             .AsNoTracking()

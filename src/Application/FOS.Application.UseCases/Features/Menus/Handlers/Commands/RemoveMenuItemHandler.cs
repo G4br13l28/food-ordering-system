@@ -2,10 +2,11 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Menus.Commands;
+using FOS.Application.UseCases.Features.Payments.Handlers.Commands;
 
 namespace FOS.Application.UseCases.Features.Menus.Handlers.Commands;
 
-public class RemoveMenuItemHandler : IRequestHandler<RemoveMenuItemCommand>
+public class RemoveMenuItemHandler : IRequestHandler<RemoveMenuItemCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -14,7 +15,7 @@ public class RemoveMenuItemHandler : IRequestHandler<RemoveMenuItemCommand>
         _context = context;
     }
 
-    public async Task Handle(RemoveMenuItemCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(RemoveMenuItemCommand request, CancellationToken cancellationToken)
     {
         var menu = await _context.Menus
             .Include(m => m.MenuItems)
@@ -24,8 +25,8 @@ public class RemoveMenuItemHandler : IRequestHandler<RemoveMenuItemCommand>
             throw new NotFoundException($"Menu containing MenuItem with ID {request.MenuItemId.Value} not found");
 
         var menuItem = menu.MenuItems.First(mi => mi.Id == request.MenuItemId);
-        menu.RemoveMenuItem(menuItem);
+        menu.RemoveMenuItem(menuItem.Id);
 
-        await _context.SaveChangesAsync(cancellationToken);
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

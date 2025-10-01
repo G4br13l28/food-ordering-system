@@ -55,4 +55,53 @@ public class Restaurant : BaseAuditableEntity
             Status = RestaurantStatus.Active
         };
     }
+
+    public void UpdateBasicInfo(
+        string? name = null,
+        string? description = null,
+        string? email = null,
+        string? phoneNumber = null,
+        string? cuisineType = null,
+        TimeSpan? openingTime = null,
+        TimeSpan? closingTime = null)
+    {
+        if (!string.IsNullOrWhiteSpace(name))
+            Name = name;
+        if (!string.IsNullOrWhiteSpace(description))
+            Description = description;
+        if (!string.IsNullOrWhiteSpace(email))
+            Email = email;
+        if (!string.IsNullOrWhiteSpace(phoneNumber))
+            PhoneNumber = phoneNumber;
+        if (!string.IsNullOrWhiteSpace(cuisineType))
+            CuisineType = cuisineType;
+        if (openingTime.HasValue)
+            OpeningTime = openingTime.Value;
+        if (closingTime.HasValue)
+            ClosingTime = closingTime.Value;
+    }
+
+    public void UpdateAddress(
+        string? street = null,
+        string? city = null,
+        string? state = null,
+        string? zipCode = null,
+        string? country = null)
+    {
+        if (!string.IsNullOrWhiteSpace(street))
+            Street = street;
+        if (!string.IsNullOrWhiteSpace(city))
+            City = city;
+        if (!string.IsNullOrWhiteSpace(state))
+            State = state;
+        if (!string.IsNullOrWhiteSpace(zipCode))
+            ZipCode = zipCode;
+        if (!string.IsNullOrWhiteSpace(country))
+            Country = country;
+    }
+
+    public void ChangeStatus(RestaurantStatus status)
+    {
+        Status = status;
+    }
 }

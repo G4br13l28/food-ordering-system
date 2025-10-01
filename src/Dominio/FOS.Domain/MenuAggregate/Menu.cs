@@ -43,4 +43,18 @@ public class Menu : BaseAuditableEntity
             _menuItems.Remove(menuItem);
         }
     }
+
+    public void UpdateBasicInfo(string? name, string? description)
+    {
+        if (!string.IsNullOrWhiteSpace(name))
+        {
+            Name = name;
+        }
+        if (!string.IsNullOrWhiteSpace(description))
+        {
+            Description = description;
+        }
+    }
+
+    
 }

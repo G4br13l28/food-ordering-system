@@ -4,10 +4,11 @@ using FOS.Domain.MenuAggregate;
 using FOS.Domain.MenuAggregate.ValueObjects;
 using FOS.Application.Interface.Persistence;
 using FOS.Application.UseCases.Features.Menus.Commands;
+using FOS.Application.UseCases.Commons.Exceptions;
 
 namespace FOS.Application.UseCases.Features.Menus.Handlers.Commands;
 
-public class UpdateMenuHandler : IRequestHandler<UpdateMenuCommand, MenuId>
+public class UpdateMenuHandler : IRequestHandler<UpdateMenuCommand, bool>
 {
     private readonly IFoodOrderingDbContext _context;
 
@@ -16,7 +17,7 @@ public class UpdateMenuHandler : IRequestHandler<UpdateMenuCommand, MenuId>
         _context = context;
     }
 
-    public async Task<MenuId> Handle(UpdateMenuCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(UpdateMenuCommand request, CancellationToken cancellationToken)
     {
         var menu = await _context.Menus
             .FirstOrDefaultAsync(m => m.Id == request.MenuId, cancellationToken);
@@ -26,13 +27,6 @@ public class UpdateMenuHandler : IRequestHandler<UpdateMenuCommand, MenuId>
 
         menu.UpdateBasicInfo(request.Name, request.Description);
 
-        await _context.SaveChangesAsync(cancellationToken);
-
-        return menu.Id;
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
-}
-
-public class NotFoundException : Exception
-{
-    public NotFoundException(string message) : base(message) { }
 }
