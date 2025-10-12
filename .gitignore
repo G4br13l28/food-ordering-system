@@ -305,3 +305,21 @@ history/
 *.msp
 # JetBrains Rider
 *.sln.iml
+
+# Environment and Configuration files with sensitive data
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+appsettings.local.json
+
+# User-specific appsettings (uncomment if you want to ignore development settings)
+# appsettings.Development.json
+# appsettings.Docker.json
+
+# Docker
+docker-compose.override.yml
+
+# Secrets
+secrets.json
+*.secrets.json

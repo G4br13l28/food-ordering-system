@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+option csharp_namespace = "FOS.Services.gRPC.Protos";
+
+package common;
+
+import "google/protobuf/timestamp.proto";
+
+// Generic Response for operations that don't return specific data
+message GenericResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// Pagination Request
+message PaginationRequest {
+    int32 page_number = 1;
+    int32 page_size = 2;
+}
+
+// Pagination Metadata
+message PaginationMetadata {
+    int32 total_count = 1;
+    int32 page_number = 2;
+    int32 page_size = 3;
+    int32 total_pages = 4;
+    bool has_previous = 5;
+    bool has_next = 6;
+}
+
+// Error Details
+message ErrorDetails {
+    string code = 1;
+    string message = 2;
+    repeated string details = 3;
+}
+
+// Validation Error
+message ValidationError {
+    string field = 1;
+    repeated string errors = 2;
+}
+
+// Base Audit Information
+message AuditInfo {
+    google.protobuf.Timestamp created_at = 1;
+    optional string created_by = 2;
+    google.protobuf.Timestamp updated_at = 3;
+    optional string updated_by = 4;
+}
+
+// Address (shared across multiple entities)
+message Address {
+    string street = 1;
+    string city = 2;
+    string state = 3;
+    string zip_code = 4;
+    string country = 5;
+}
+
+// Location Coordinates
+message LocationCoordinates {
+    double latitude = 1;
+    double longitude = 2;
+}
+
+// Time Range
+message TimeRange {
+    google.protobuf.Timestamp start_time = 1;
+    google.protobuf.Timestamp end_time = 2;
+}
+
+// Money representation
+message Money {
+    double amount = 1;
+    string currency = 2;
+}
+
+// Sort Order
+enum SortOrder {
+    SORT_ORDER_UNSPECIFIED = 0;
+    SORT_ORDER_ASC = 1;
+    SORT_ORDER_DESC = 2;
+}
+
+// Common Service for health checks and status
+service CommonService {
+    rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+    rpc GetServerStatus(GetServerStatusRequest) returns (GetServerStatusResponse);
+}
+
+// Health Check Request
+message HealthCheckRequest {}
+
+// Health Check Response
+message HealthCheckResponse {
+    string status = 1;
+    google.protobuf.Timestamp timestamp = 2;
+}
+
+// Get Server Status Request
+message GetServerStatusRequest {}
+
+// Get Server Status Response
+message GetServerStatusResponse {
+    string version = 1;
+    string environment = 2;
+    google.protobuf.Timestamp uptime = 3;
+    map<string, string> metadata = 4;
+}

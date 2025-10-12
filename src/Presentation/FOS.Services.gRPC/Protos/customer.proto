@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+option csharp_namespace = "FOS.Services.gRPC.Protos";
+
+package customer;
+
+import "google/protobuf/timestamp.proto";
+import "Protos/common.proto";
+
+// Customer message
+message Customer {
+    string id = 1;
+    string first_name = 2;
+    string last_name = 3;
+    string email = 4;
+    string phone_number = 5;
+    common.Address address = 6;
+    google.protobuf.Timestamp created_at = 7;
+    google.protobuf.Timestamp updated_at = 8;
+}
+
+// Create Customer Request
+message CreateCustomerRequest {
+    string first_name = 1;
+    string last_name = 2;
+    string email = 3;
+    string phone_number = 4;
+    common.Address address = 5;
+}
+
+// Create Customer Response
+message CreateCustomerResponse {
+    Customer customer = 1;
+}
+
+// Get Customer Request
+message GetCustomerRequest {
+    string id = 1;
+}
+
+// Get Customer Response
+message GetCustomerResponse {
+    Customer customer = 1;
+}
+
+// Update Customer Request
+message UpdateCustomerRequest {
+    string id = 1;
+    string first_name = 2;
+    string last_name = 3;
+    string email = 4;
+    string phone_number = 5;
+}
+
+// Update Customer Response
+message UpdateCustomerResponse {
+    Customer customer = 1;
+}
+
+// Update Customer Address Request
+message UpdateCustomerAddressRequest {
+    string id = 1;
+    common.Address address = 2;
+}
+
+// Update Customer Address Response
+message UpdateCustomerAddressResponse {
+    Customer customer = 1;
+}
+
+// Delete Customer Request
+message DeleteCustomerRequest {
+    string id = 1;
+}
+
+// Delete Customer Response
+message DeleteCustomerResponse {
+    bool success = 1;
+}
+
+// List Customers Request
+message ListCustomersRequest {
+    int32 page_number = 1;
+    int32 page_size = 2;
+}
+
+// List Customers Response
+message ListCustomersResponse {
+    repeated Customer customers = 1;
+    int32 total_count = 2;
+    int32 page_number = 3;
+    int32 page_size = 4;
+}
+
+// Customer Service
+service CustomerService {
+    rpc CreateCustomer(CreateCustomerRequest) returns (CreateCustomerResponse);
+    rpc GetCustomer(GetCustomerRequest) returns (GetCustomerResponse);
+    rpc UpdateCustomer(UpdateCustomerRequest) returns (UpdateCustomerResponse);
+    rpc UpdateCustomerAddress(UpdateCustomerAddressRequest) returns (UpdateCustomerAddressResponse);
+    rpc DeleteCustomer(DeleteCustomerRequest) returns (DeleteCustomerResponse);
+    rpc ListCustomers(ListCustomersRequest) returns (ListCustomersResponse);
+}

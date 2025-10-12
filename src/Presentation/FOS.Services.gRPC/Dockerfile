@@ -27,4 +27,5 @@ RUN dotnet publish "./FOS.Services.gRPC.csproj" -c $BUILD_CONFIGURATION -o /app/
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+ENV ASPNETCORE_ENVIRONMENT=Docker
 ENTRYPOINT ["dotnet", "FOS.Services.gRPC.dll"]

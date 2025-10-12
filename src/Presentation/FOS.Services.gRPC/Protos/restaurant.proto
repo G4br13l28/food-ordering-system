@@ -1,0 +1,136 @@
+syntax = "proto3";
+
+option csharp_namespace = "FOS.Services.gRPC.Protos";
+
+package restaurant;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+import "Protos/common.proto";
+
+// Restaurant Status Enum
+enum RestaurantStatus {
+    RESTAURANT_STATUS_UNSPECIFIED = 0;
+    RESTAURANT_STATUS_ACTIVE = 1;
+    RESTAURANT_STATUS_INACTIVE = 2;
+    RESTAURANT_STATUS_CLOSED = 3;
+    RESTAURANT_STATUS_SUSPENDED = 4;
+}
+
+// Restaurant message
+message Restaurant {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    string email = 4;
+    string phone_number = 5;
+    common.Address address = 6;
+    string cuisine_type = 7;
+    google.protobuf.Duration opening_time = 8;
+    google.protobuf.Duration closing_time = 9;
+    RestaurantStatus status = 10;
+    google.protobuf.Timestamp created_at = 11;
+    google.protobuf.Timestamp updated_at = 12;
+}
+
+// Create Restaurant Request
+message CreateRestaurantRequest {
+    string name = 1;
+    string description = 2;
+    string email = 3;
+    string phone_number = 4;
+    common.Address address = 5;
+    string cuisine_type = 6;
+    google.protobuf.Duration opening_time = 7;
+    google.protobuf.Duration closing_time = 8;
+}
+
+// Create Restaurant Response
+message CreateRestaurantResponse {
+    Restaurant restaurant = 1;
+}
+
+// Get Restaurant Request
+message GetRestaurantRequest {
+    string id = 1;
+}
+
+// Get Restaurant Response
+message GetRestaurantResponse {
+    Restaurant restaurant = 1;
+}
+
+// Update Restaurant Request
+message UpdateRestaurantRequest {
+    string id = 1;
+    optional string name = 2;
+    optional string description = 3;
+    optional string email = 4;
+    optional string phone_number = 5;
+    optional string cuisine_type = 6;
+    optional google.protobuf.Duration opening_time = 7;
+    optional google.protobuf.Duration closing_time = 8;
+}
+
+// Update Restaurant Response
+message UpdateRestaurantResponse {
+    Restaurant restaurant = 1;
+}
+
+// Update Restaurant Address Request
+message UpdateRestaurantAddressRequest {
+    string id = 1;
+    common.Address address = 2;
+}
+
+// Update Restaurant Address Response
+message UpdateRestaurantAddressResponse {
+    Restaurant restaurant = 1;
+}
+
+// Change Restaurant Status Request
+message ChangeRestaurantStatusRequest {
+    string id = 1;
+    RestaurantStatus status = 2;
+}
+
+// Change Restaurant Status Response
+message ChangeRestaurantStatusResponse {
+    Restaurant restaurant = 1;
+}
+
+// Delete Restaurant Request
+message DeleteRestaurantRequest {
+    string id = 1;
+}
+
+// Delete Restaurant Response
+message DeleteRestaurantResponse {
+    bool success = 1;
+}
+
+// List Restaurants Request
+message ListRestaurantsRequest {
+    int32 page_number = 1;
+    int32 page_size = 2;
+    optional RestaurantStatus status = 3;
+}
+
+// List Restaurants Response
+message ListRestaurantsResponse {
+    repeated Restaurant restaurants = 1;
+    int32 total_count = 2;
+    int32 page_number = 3;
+    int32 page_size = 4;
+}
+
+// Restaurant Service
+service RestaurantService {
+    rpc CreateRestaurant(CreateRestaurantRequest) returns (CreateRestaurantResponse);
+    rpc GetRestaurant(GetRestaurantRequest) returns (GetRestaurantResponse);
+    rpc UpdateRestaurant(UpdateRestaurantRequest) returns (UpdateRestaurantResponse);
+    rpc UpdateRestaurantAddress(UpdateRestaurantAddressRequest) returns (UpdateRestaurantAddressResponse);
+    rpc ChangeRestaurantStatus(ChangeRestaurantStatusRequest) returns (ChangeRestaurantStatusResponse);
+    rpc DeleteRestaurant(DeleteRestaurantRequest) returns (DeleteRestaurantResponse);
+    rpc ListRestaurants(ListRestaurantsRequest) returns (ListRestaurantsResponse);
+}

@@ -1,0 +1,159 @@
+syntax = "proto3";
+
+option csharp_namespace = "FOS.Services.gRPC.Protos";
+
+package payment;
+
+import "google/protobuf/timestamp.proto";
+
+// Payment Method Enum
+enum PaymentMethod {
+    PAYMENT_METHOD_UNSPECIFIED = 0;
+    PAYMENT_METHOD_CREDIT_CARD = 1;
+    PAYMENT_METHOD_DEBIT_CARD = 2;
+    PAYMENT_METHOD_PAYPAL = 3;
+    PAYMENT_METHOD_CASH = 4;
+    PAYMENT_METHOD_BANK_TRANSFER = 5;
+    PAYMENT_METHOD_DIGITAL_WALLET = 6;
+}
+
+// Payment Status Enum
+enum PaymentStatus {
+    PAYMENT_STATUS_UNSPECIFIED = 0;
+    PAYMENT_STATUS_PENDING = 1;
+    PAYMENT_STATUS_PROCESSING = 2;
+    PAYMENT_STATUS_COMPLETED = 3;
+    PAYMENT_STATUS_FAILED = 4;
+    PAYMENT_STATUS_REFUNDED = 5;
+    PAYMENT_STATUS_CANCELLED = 6;
+}
+
+// Payment message
+message Payment {
+    string id = 1;
+    string order_id = 2;
+    PaymentMethod payment_method = 3;
+    double amount = 4;
+    PaymentStatus status = 5;
+    optional string transaction_id = 6;
+    optional string payment_gateway = 7;
+    optional google.protobuf.Timestamp processed_at = 8;
+    optional string failure_reason = 9;
+    google.protobuf.Timestamp created_at = 10;
+    google.protobuf.Timestamp updated_at = 11;
+}
+
+// Create Payment Request
+message CreatePaymentRequest {
+    string order_id = 1;
+    PaymentMethod payment_method = 2;
+    double amount = 3;
+}
+
+// Create Payment Response
+message CreatePaymentResponse {
+    Payment payment = 1;
+}
+
+// Get Payment Request
+message GetPaymentRequest {
+    string id = 1;
+}
+
+// Get Payment Response
+message GetPaymentResponse {
+    Payment payment = 1;
+}
+
+// Get Payment by Order Request
+message GetPaymentByOrderRequest {
+    string order_id = 1;
+}
+
+// Get Payment by Order Response
+message GetPaymentByOrderResponse {
+    Payment payment = 1;
+}
+
+// Mark as Processing Request
+message MarkAsProcessingRequest {
+    string payment_id = 1;
+    optional string transaction_id = 2;
+    optional string payment_gateway = 3;
+}
+
+// Mark as Processing Response
+message MarkAsProcessingResponse {
+    Payment payment = 1;
+}
+
+// Mark as Completed Request
+message MarkAsCompletedRequest {
+    string payment_id = 1;
+    string transaction_id = 2;
+}
+
+// Mark as Completed Response
+message MarkAsCompletedResponse {
+    Payment payment = 1;
+}
+
+// Mark as Failed Request
+message MarkAsFailedRequest {
+    string payment_id = 1;
+    string failure_reason = 2;
+}
+
+// Mark as Failed Response
+message MarkAsFailedResponse {
+    Payment payment = 1;
+}
+
+// Mark as Refunded Request
+message MarkAsRefundedRequest {
+    string payment_id = 1;
+}
+
+// Mark as Refunded Response
+message MarkAsRefundedResponse {
+    Payment payment = 1;
+}
+
+// Cancel Payment Request
+message CancelPaymentRequest {
+    string payment_id = 1;
+}
+
+// Cancel Payment Response
+message CancelPaymentResponse {
+    Payment payment = 1;
+}
+
+// List Payments Request
+message ListPaymentsRequest {
+    int32 page_number = 1;
+    int32 page_size = 2;
+    optional PaymentStatus status = 3;
+    optional string order_id = 4;
+}
+
+// List Payments Response
+message ListPaymentsResponse {
+    repeated Payment payments = 1;
+    int32 total_count = 2;
+    int32 page_number = 3;
+    int32 page_size = 4;
+}
+
+// Payment Service
+service PaymentService {
+    rpc CreatePayment(CreatePaymentRequest) returns (CreatePaymentResponse);
+    rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse);
+    rpc GetPaymentByOrder(GetPaymentByOrderRequest) returns (GetPaymentByOrderResponse);
+    rpc MarkAsProcessing(MarkAsProcessingRequest) returns (MarkAsProcessingResponse);
+    rpc MarkAsCompleted(MarkAsCompletedRequest) returns (MarkAsCompletedResponse);
+    rpc MarkAsFailed(MarkAsFailedRequest) returns (MarkAsFailedResponse);
+    rpc MarkAsRefunded(MarkAsRefundedRequest) returns (MarkAsRefundedResponse);
+    rpc CancelPayment(CancelPaymentRequest) returns (CancelPaymentResponse);
+    rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsResponse);
+}

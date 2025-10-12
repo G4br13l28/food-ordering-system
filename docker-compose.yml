@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  fos-grpc-service:
+    build:
+      context: .
+      dockerfile: src/Presentation/FOS.Services.gRPC/Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Docker
+      - ASPNETCORE_URLS=http://+:8080
+      # Opción alternativa: sobrescribir la connection string directamente
+      # - ConnectionStrings__FosConnection=Data Source=host.docker.internal;Initial Catalog=FosSystem;User Id=fosuser;Password=YourSecurePassword123!;Trust Server Certificate=True
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - fos-network
+
+networks:
+  fos-network:
+    driver: bridge

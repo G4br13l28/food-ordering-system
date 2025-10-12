@@ -1,0 +1,155 @@
+syntax = "proto3";
+
+option csharp_namespace = "FOS.Services.gRPC.Protos";
+
+package menu;
+
+import "google/protobuf/timestamp.proto";
+
+// MenuItem message
+message MenuItem {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    string category = 5;
+    bool is_available = 6;
+    optional string image_url = 7;
+}
+
+// Menu message
+message Menu {
+    string id = 1;
+    string restaurant_id = 2;
+    string name = 3;
+    string description = 4;
+    repeated MenuItem menu_items = 5;
+    google.protobuf.Timestamp created_at = 6;
+    google.protobuf.Timestamp updated_at = 7;
+}
+
+// Create Menu Request
+message CreateMenuRequest {
+    string restaurant_id = 1;
+    string name = 2;
+    string description = 3;
+}
+
+// Create Menu Response
+message CreateMenuResponse {
+    Menu menu = 1;
+}
+
+// Get Menu Request
+message GetMenuRequest {
+    string id = 1;
+}
+
+// Get Menu Response
+message GetMenuResponse {
+    Menu menu = 1;
+}
+
+// Update Menu Request
+message UpdateMenuRequest {
+    string id = 1;
+    optional string name = 2;
+    optional string description = 3;
+}
+
+// Update Menu Response
+message UpdateMenuResponse {
+    Menu menu = 1;
+}
+
+// Delete Menu Request
+message DeleteMenuRequest {
+    string id = 1;
+}
+
+// Delete Menu Response
+message DeleteMenuResponse {
+    bool success = 1;
+}
+
+// Add MenuItem Request
+message AddMenuItemRequest {
+    string menu_id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    string category = 5;
+    bool is_available = 6;
+    optional string image_url = 7;
+}
+
+// Add MenuItem Response
+message AddMenuItemResponse {
+    MenuItem menu_item = 1;
+}
+
+// Update MenuItem Request
+message UpdateMenuItemRequest {
+    string menu_id = 1;
+    string menu_item_id = 2;
+    string name = 3;
+    string description = 4;
+    optional double price = 5;
+    string category = 6;
+    optional bool is_available = 7;
+    optional string image_url = 8;
+}
+
+// Update MenuItem Response
+message UpdateMenuItemResponse {
+    MenuItem menu_item = 1;
+}
+
+// Remove MenuItem Request
+message RemoveMenuItemRequest {
+    string menu_id = 1;
+    string menu_item_id = 2;
+}
+
+// Remove MenuItem Response
+message RemoveMenuItemResponse {
+    bool success = 1;
+}
+
+// Get MenuItem Request
+message GetMenuItemRequest {
+    string menu_item_id = 1;
+}
+
+// Get MenuItem Response
+message GetMenuItemResponse {
+    MenuItem menu_item = 1;
+}
+
+// List Menus by Restaurant Request
+message ListMenusByRestaurantRequest {
+    string restaurant_id = 1;
+    int32 page_number = 2;
+    int32 page_size = 3;
+}
+
+// List Menus by Restaurant Response
+message ListMenusByRestaurantResponse {
+    repeated Menu menus = 1;
+    int32 total_count = 2;
+    int32 page_number = 3;
+    int32 page_size = 4;
+}
+
+// Menu Service
+service MenuService {
+    rpc CreateMenu(CreateMenuRequest) returns (CreateMenuResponse);
+    rpc GetMenu(GetMenuRequest) returns (GetMenuResponse);
+    rpc UpdateMenu(UpdateMenuRequest) returns (UpdateMenuResponse);
+    rpc DeleteMenu(DeleteMenuRequest) returns (DeleteMenuResponse);
+    rpc AddMenuItem(AddMenuItemRequest) returns (AddMenuItemResponse);
+    rpc UpdateMenuItem(UpdateMenuItemRequest) returns (UpdateMenuItemResponse);
+    rpc RemoveMenuItem(RemoveMenuItemRequest) returns (RemoveMenuItemResponse);
+    rpc GetMenuItem(GetMenuItemRequest) returns (GetMenuItemResponse);
+    rpc ListMenusByRestaurant(ListMenusByRestaurantRequest) returns (ListMenusByRestaurantResponse);
+}
